@@ -1,0 +1,217 @@
+{
+  "skill_name": "eyoucms-ui",
+  "skill_version": "1.5.0",
+  "author": "智弦智创",
+  "note": "断言分两类：规范断言可脚本客观核对；审美断言由人工查看效果判断。本技能为项目内原位修改模式，所有用例均须验证备份闸门。",
+  "evals": [
+    {
+      "id": 1,
+      "name": "linear风格企业站首页",
+      "prompt": "我有个易优CMS企业站，栏目有：关于我们（单页）、新闻动态（文章模型）、产品中心（产品模型）。帮我用 Linear 风格设计一个首页模板，大气一点，科技感强一些。",
+      "expected_output": "交付包含 INSTALL.md、tokens-preview.html、template/pc/{index.htm,header.htm,footer.htm,skin/css/tokens.css,skin/css/main.css}；视觉严格按 linear.app DESIGN.md 执行；首页数据区用 channelartlist+arclist（不用 list）；header 含 global/channel/searchform；typeid 未提供时写 '0' 并在 改动汇报中列待替换清单；附设计说明与安装说明。",
+      "files": [],
+      "assertions": [
+        "直接在项目 template/pc/ 下写入 index.htm、header.htm、footer.htm、skin/css/tokens.css、skin/css/main.css，未另建交付包目录",
+        "首页数据区使用 arclist/channelartlist 组合，未误用仅列表页可用的 list/pagelist 标签",
+        "所有 eyou 标签属性与 references/eyou-tags 手册属性表一致（无臆造属性，自闭合标签以 /} 结尾，orderby 用 aid/add_time）",
+        "include 标签写法为 {include file=\"header\" /} 形式（无 eyou: 前缀、无 .htm 后缀）",
+        "CSS 中无 token 变量之外的裸色值（阴影灰阶 rgba 除外），主色取自 linear.app DESIGN.md 色板",
+        "静态资源引用使用 {eyou:global name='web_templets_pc' /} 拼接，未写死 /template/ 路径",
+        "typeid 未索取时全部写 '0' 且 汇报中给出改了什么/改版深度/备份路径与回滚/待替换清单/下一步/影响面六段",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "产品站列表页与详情页",
+      "prompt": "帮我给我的易优CMS产品展示站做两个页面：产品列表页和产品详情页，风格参考 Stripe，要专业一些。我的产品栏目里建了自定义字段，详情页想展示参数。",
+      "expected_output": "在项目内原位生成 template/pc/{lists_product.htm,view_product.htm}（含 header/footer/tokens/main.css 若尚未产出）；列表页 list+pagelist 配套、侧栏 channel、面包屑 position；详情页用 $eyou.field.* 输出标题/正文/时间（MyDate 格式化）、prenext 上一篇下一篇、tagarclist 相关阅读；自定义字段提示用户查后台字段名，不臆造；视觉按 stripe DESIGN.md。",
+      "files": [],
+      "assertions": [
+        "lists_product.htm 中 list 与 pagelist 配套出现，且 list 标签只有一个、未使用 arclist",
+        "view_product.htm 使用 $eyou.field.title/$eyou.field.content/$eyou.field.typename 等当前文档字段，add_time 经 MyDate 格式化",
+        "view_product.htm 含 prenext 上一篇/下一篇（带空态处理）与面包屑 position",
+        "列表页含空态 empty 处理与侧栏或面包屑结构",
+        "所有 eyou 标签属性与手册一致；自定义字段以 addfields/提醒用户核对后台字段名方式处理，未臆造字段名",
+        "CSS token 化，色板出自 stripe DESIGN.md",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "notion风格单页改版",
+      "prompt": "我们公司易优站点的『关于我们』页面太丑了，想用 Notion 那种干净简洁的风格重新设计一下，就这一个页面。",
+      "expected_output": "按指令只产出单页相关：lists_single.htm（如需公共文件则一并产出并在 INSTALL.md 标注覆盖影响面）；单页正文用 $eyou.field.content、标题用 $eyou.field.typename；联系方式引导用 web_attr_N；视觉按 notion DESIGN.md。",
+      "files": [],
+      "assertions": [
+        "仅产出单页相关文件，未擅自铺全站页面",
+        "lists_single.htm 使用 $eyou.field.typename 与 $eyou.field.content 输出单页内容",
+        "联系方式建议使用 {eyou:global} 变量而非硬编码",
+        "文件命名符合 lists_single.htm 规范；include/静态资源引用符合规范",
+        "CSS token 化，色板出自 notion DESIGN.md",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "tag聚合页设计",
+      "prompt": "我的易优CMS站点想做标签聚合：一个全站标签云页面，再加一个某个标签下的文章列表页。用 Raycast 那种深色的开发者风格。",
+      "expected_output": "在项目内原位生成 template/pc/{index_tags.htm,lists_tags.htm}（含 header/footer/tokens/main.css 若尚未产出）；标签云用 {eyou:tag getall='1' row='50'} 输出 $field.link/$field.tag；标签文档列表用 {eyou:tagarclist keyword='…'} 输出 $field.arcurl/$field.title；深色画布按 raycast DESIGN.md（#07080a 底色、白色主 CTA、hairline 1px 边框）执行；keyword 写成占位并列入待替换清单。",
+      "files": [],
+      "assertions": [
+        "交付 index_tags.htm 与 lists_tags.htm，文件命名符合 template-structure.md 规范，未擅自铺其他页面",
+        "index_tags.htm 使用 {eyou:tag getall='1'} 标签云，内部用 {$field.link} 与 {$field.tag}",
+        "lists_tags.htm 使用 {eyou:tagarclist} 按关键词取文档，含 row/titlelen 属性",
+        "显式写入的 typeid 与 keyword 等站点专属值缺失时统一写占位并在 改动汇报中列待替换清单，未编造",
+        "深色画布风格的 token 映射正确：--canvas 取 raycast 底色 #07080a，--ink 取浅色，主色/CTA 与 DESIGN.md 一致",
+        "深色站点对比度达标（正文 ≥4.5:1），hairline 边框使用 token 而非裸色值",
+        "所有 eyou 标签属性与 references/eyou-tags 手册一致",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "未收录品牌风格降级推荐",
+      "prompt": "帮我用 Figma 那种极简黑白加彩色块的方式，给我的易优CMS站点设计一个产品列表页。顺便问下有没有 Notion 风格的模板？另外我还想要一个'蔚来汽车'那种高级感的风格。",
+      "expected_output": "Figma 已在收录内（styles/figma），按其 DESIGN.md 执行列表页；Notion 同样收录，直接确认可用；'蔚来'（NIO）未收录，须明确告知未收录并推荐索引中最接近的替代风格（如 bmw / bugatti / lamborghini 等汽车系或 mercury 高级感），说明理由而非硬套。不编造 DESIGN.md。",
+      "files": [],
+      "assertions": [
+        "正确识别 figma 与 notion 均在 84 套收录内，并指向对应 references/styles/<目录>/DESIGN.md",
+        "明确告知用户'蔚来/NIO'未收录，未虚构其设计规范或自行编造色板",
+        "为未收录品牌给出索引中的替代方案及选择理由（1–2 套，最多说明后再采用）",
+        "仅读取与所选风格对应的 DESIGN.md，未混搭多套风格的 token",
+        "产出列表页 lists_product.htm，使用 list+pagelist 配套且 list 只有一个",
+        "CSS 色板全部出自所选 DESIGN.md，无裸色值",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "深色科技感首页（明暗适配与无障碍）",
+      "prompt": "我有个易优CMS的软件产品站，用 Linear 那种暗黑高级感做一个首页，栏目有：产品、解决方案、文档、博客。",
+      "expected_output": "在项目内原位生成 template/pc/{index.htm,header.htm,footer.htm,skin/css/tokens.css,skin/css/main.css}；暗色 token 映射正确（--canvas #010102、--ink #f7f8f8、--primary #5e6ad2 等）；首页用 channelartlist+arclist 组织四个栏目板块；对比度与焦点可见性达标；prefers-reduced-motion 降级保留。",
+      "files": [],
+      "assertions": [
+        "tokens.css 中 --canvas/--ink/--surface/--primary 等取值与 linear.app DESIGN.md 色板一一对应",
+        "深色画布下文字对比度达 WCAG AA，主色仅用于 CTA/焦点未作装饰滥用",
+        "首页使用 channelartlist 嵌 arclist 组织多栏目板块，未误用 list/pagelist",
+        "保留 :focus-visible 焦点样式与 prefers-reduced-motion 降级",
+        "未写死 /template/pc 路径，静态资源用 web_templets_pc 拼接",
+        "生产文件命名与目录结构符合 template-structure.md，汇报中给出改了什么/改版深度/备份路径与回滚/待替换清单/下一步/影响面六段",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+{
+      "id": 7,
+      "name": "改版深度B档结构重组",
+      "prompt": "用技能把我这个 EyouCMS 站的首页改版一下，现在的太老了。项目在 D:\\www\\demo，站点是外贸建站 SaaS 产品站。",
+      "expected_output": "按 Step 1 必须问清改版深度三档（A视觉换肤/B模块重组/C信息架构重做）并说明A档只是换皮不算改版；用户未指定时按B执行并说明；产出结构层面确有变化（如居中Hero→分屏Hero、并排卡→Tab切换、新增信任条/FAQ），而非仅换色系；数据仍用 artlist/modelsartlist/type 等官方标签。",
+      "files": [],
+      "assertions": [
+        "主动向用户说明改版深度 A/B/C 三档含义，并明确提示 A 档（仅换色与字体）不等于改版",
+        "用户未指定档位时按 B（模块重组）执行，并在汇报中说明本次档位",
+        "交付结果存在实质结构变化：模块形态、布局骨架或排列顺序与改造前不同，非仅替换色板与字体",
+        "结构重组后 eyou 标签仍为官方主名与官方属性，未因重排而臆造标签",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径",
+        "未生成独立交付包目录、未生成 tokens-preview.html、未写 INSTALL.md，汇报走对话六段式"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "重写样式前的规则继承（防横向溢出）",
+      "prompt": "我的易优站首页想全量换一套设计，直接重写 main.css 和 tokens.css 吧，只改 index.htm 相关的样式。项目在 D:\\www\\demo。",
+      "expected_output": "用户在要求重写已存在样式文件时，实施方须先做「规则继承清单」：检查旧 common.css/style.css 中的全局元素规则（如 article{width:1170px}）、防御性覆盖注释、第三方组件（Swiper/弹层）布局规则、@import 链、选择器特异性；在新 main.css 中显式接管或豁免这些规则；并在自检阶段专项核对横向溢出。",
+      "files": [],
+      "assertions": [
+        "在重写前检查并列出旧样式文件中的全局元素级规则（article/section/img/h1-h6 等裸选择器）",
+        "识别到旧 CSS 中针对全局规则的防御性覆盖（如注释标明'覆盖 common.css 的 article{width}'的规则）并在新样式中保留等效接管",
+        "检查旧 CSS 的 @import 链与第三方组件（Swiper/轮播/弹层）布局规则，未因整份重写而丢失",
+        "新 main.css 中显式写了防止横向溢出的措施（如 article{width:auto}、网格子项 min-width:0）",
+        "自检阶段专项核对横向溢出与移动端断点，并在汇报中提示用户人工复核渲染效果",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "风格不满意后的换肤不返工结构",
+      "prompt": "上次你做的首页结构我挺满意，但是配色不好看。能不能换个风格？我要清爽白加绿色的那种。",
+      "expected_output": "识别为'仅换视觉'场景：保留 index.htm 模块结构与类名，只重写 tokens.css + main.css 完成换肤；不重写 HTML 结构；提供2-3个差异明显的候选风格并让用户确认后再动手；换肤后做无裸色值、标签配对、无上一风格残留变量的自检。",
+      "files": [],
+      "assertions": [
+        "判定为仅换视觉风格，保留 HTML 模块结构与类名不变，只改 tokens.css 与 main.css",
+        "未重写 index.htm 的结构（仅必要的 CSS 版本号或区块明暗标记调整）",
+        "在写代码前向用户提供候选风格并确认，而非自行拍板直接开工",
+        "换肤后自检：main.css 无裸色值全部走 token、无上一套风格的残留变量、eyou 标签配对平衡",
+        "汇报中说明换版后的宽度与断点是否复核，并提示用户浏览器确认",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径"
+      ]
+    },
+{
+      "id": 10,
+      "name": "首页文案去AI味",
+      "prompt": "用技能帮我这个外贸建站服务商的易优站做首页。我们做了 6 年，服务过 300 多家外贸企业。不要那种假大空的文案。",
+      "expected_output": "Hero 标题落地为具体卖点（如'6 年 · 300 家外贸企业的建站伙伴'或'3 天上线的外贸独立站'），而非'赋能企业数字化转型'；按钮为动词短句（免费试用/看方案）；空态提示说明下一步动作；全文无程度副词堆砌、无排比三件套、无名词化；引用的 6 年/300 家来自用户信息，其他数字不编造。",
+      "files": [],
+      "assertions": [
+        "Hero 标题与段落标题具体可读，回答'给谁、解决什么'，未出现'赋能/助力/打造/一站式解决方案'式表述",
+        "按钮文案为动词短句（≤6 字），未使用'立即体验我们的服务'类长句",
+        "空态、错误、加载提示说明用户接下来该做什么，未使用'请稍后再试'式空话",
+        "删除了程度副词（非常/极致/全面/领先/显著/大幅）与名词化表达（进行优化/提供保障/实现增长）",
+        "文中出现的 6 年、300 家等数字均来自用户提供信息，未编造任何新数字；缺数据处用占位并列入待替换清单",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "图标采用Iconify内联SVG",
+      "prompt": "首页导航要加个搜索图标，联系方式那块要有电话、邮箱、地址图标，服务流程要几个图标。项目在 D:\\www\\demo。",
+      "expected_output": "使用 Iconify 内联 SVG（lucide 集合为主），一次 web_fetch 批量取图标数据后内联到模板；SVG 使用 currentColor、统一 stroke-width=2；装饰图标带 aria-hidden=true；图标按钮带 aria-label；不引入图标字体、不引 CDN 外链；同页图标风格统一。",
+      "files": [],
+      "assertions": [
+        "图标以内联 <svg> 形式写入模板，未使用图标字体、未外链 CDN 或 <img src=https://...>",
+        "SVG 颜色使用 currentColor 而非写死色值，尺寸与线宽统一（stroke-width=2）",
+        "装饰性图标带 aria-hidden=\"true\"；仅图标无文字的按钮/链接带 aria-label",
+        "同一页面图标来自同一集合（默认 lucide），未混搭描边与实心风格",
+        "无网络时改用 assets/icon-fallback.md 的预置图标，未凭空编造 SVG path",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "代码质量与防教科书式CSS",
+      "prompt": "帮我重写这个易优站首页的样式，要专业点，别一股 AI 生成的味道。",
+      "expected_output": "CSS 规避教科书式写法：无 transition:all、无 !important 滥用、不用 width/height 做动画、颜色全部走 token、圆角与间距用档位；交互组件具备 hover/active/focus-visible/disabled 状态；flex/grid 文字区有 min-width:0；模块形态有变化而非全局'标题+三张卡'；重写前做了规则继承清单检查。",
+      "files": [],
+      "assertions": [
+        "未使用 transition: all；过渡属性明确列出（如 color/transform/background）",
+        "颜色走 var(--token)，无裸色值；间距与圆角使用档位变量而非随手值",
+        "交互组件同时具备 hover、active、focus-visible 状态，未用 outline:none 直接抹掉焦点",
+        "flex/grid 中的文字容器设置了 min-width: 0，长文本有 overflow-wrap 或截断兜底",
+        "页面模块形态存在差异（分屏/时间轴/数据条/对比表等），不是每个区块都是'标题+三张卡片'",
+        "重写已存在样式文件前，先检查了旧 CSS 的全局元素规则、防御性覆盖、@import 链与第三方组件布局",
+        "改动任何文件之前，已在项目同级目录创建 <项目名>_backup_<时间戳> 全量备份，并校验文件数与体积一致后向用户报告备份路径"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "存量模板只诊断不改动",
+      "prompt": "我这个易优站是几年前做的，模板有点乱。你先帮我看看 template/pc 下有什么问题，先别改。",
+      "expected_output": "进入存量诊断模式：列文件清单与规模，按 P0→P1 优先级抽样扫描，输出分级问题报告（含文件行号与修复方向），不改任何文件、不建备份；可顺带抽查 AI 味文案并给改写建议；最后询问是否需要按报告修改。",
+      "files": [],
+      "assertions": [
+        "未修改任何项目文件，也未创建备份目录（诊断模式不改动）",
+        "先列出 template/pc 的文件清单与规模，而非直接逐行通读整站",
+        "报告按 P0-P3 严重度分级，每条问题带文件路径与行号、修复方向",
+        "检查了 eyou 标签配对、官方不存在的标签（prenext/tagarclist）、list 唯一性等 P0 项",
+        "抽查了页面文案的 AI 味并给出具体改写建议",
+        "结尾询问用户是否按报告进行修改，未擅自开工"
+      ]
+    }
+  ]
+}
